@@ -7,12 +7,13 @@
 
 import SwiftUI
 
+@MainActor
 protocol AnimalSoundsRouterInput: AnyObject {
     func handleSelection(of animal: Animal)
 }
 
+@MainActor
 final class AnimalSoundsRouter: AnimalSoundsRouterInput {
-    @MainActor
     static func createModule() -> some View {
         let interactor = AnimalSoundsInteractor()
         let router = AnimalSoundsRouter()

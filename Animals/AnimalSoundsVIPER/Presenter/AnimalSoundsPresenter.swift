@@ -5,8 +5,10 @@
 //  Presenter layer that connects SwiftUI with VIPER business logic.
 //
 
+import Combine
 import Foundation
 
+@MainActor
 protocol AnimalSoundsPresenterInput: AnyObject {
     func onAppear()
     func didSelect(_ animal: Animal)
@@ -26,7 +28,6 @@ final class AnimalSoundsPresenter: ObservableObject, AnimalSoundsPresenterInput 
         self.router = router
     }
 
-
     func onAppear() {
         guard animals.isEmpty else { return }
         let fetchedAnimals = interactor.fetchAnimals()
@@ -44,12 +45,9 @@ final class AnimalSoundsPresenter: ObservableObject, AnimalSoundsPresenterInput 
     private func scheduleMessageDismissal(after duration: TimeInterval) {
         hideMessageTask?.cancel()
         hideMessageTask = Task { [weak self] in
-            let nanoseconds = UInt64(duration * 1_000_000_000)
-            try? await Task.sleep(nanoseconds: nanoseconds)
+            try? await Task.sleep(for: .seconds(duration))
             guard !Task.isCancelled else { return }
-            await MainActor.run {
-                self?.activeMessage = nil
-            }
+            self?.activeMessage = nil
         }
     }
 }

@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Animal: Identifiable, Equatable {
+struct Animal: Identifiable, Equatable, Sendable {
     let id: String
     let name: String
     let soundText: String
