@@ -4,7 +4,9 @@
 
 Tap an animal to hear the sound it makes. A small SwiftUI app for children with six animals, built with the VIPER architecture.
 
-<!-- shots -->
+| Animals | The lion |
+| :---: | :---: |
+| <img src="docs/screenshots/animals.png" width="220" alt="Animals"> | <img src="docs/screenshots/lion.png" width="220" alt="The lion"> |
 
 There is also a [video with sound](Animals.mov).
 
