@@ -8,12 +8,14 @@
 import AVFoundation
 import Foundation
 
+@MainActor
 protocol AnimalSoundsInteractorInput: AnyObject {
     func fetchAnimals() -> [Animal]
     func prepareAudio(for animals: [Animal])
     func playSound(for animal: Animal)
 }
 
+@MainActor
 final class AnimalSoundsInteractor: AnimalSoundsInteractorInput {
     private var players: [Animal.ID: AVAudioPlayer] = [:]
 
